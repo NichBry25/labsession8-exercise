@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lab Session 8 - Full-Stack Todo List
 
-## Getting Started
+A full-stack Todo List application for Web Application Development and Security lab work.
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- Prisma + SQLite (local file)
+- Auth.js/NextAuth (credentials login only)
+- Zod validation
+- bcrypt password hashing
+
+## Features
+
+- User registration with name/email/password
+- Login with email/password
+- Secure logout and protected dashboard route
+- Todo CRUD (create/read/update/delete)
+- User-scoped data access (users can only manage their own todos)
+- Input validation and friendly error messages
+- Filter (`All`, `Active`, `Completed`), search, sort
+- Responsive UI for mobile and desktop
+
+## Local setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Run Prisma migration (creates local SQLite DB at `prisma/dev.db`):
+
+```bash
+npm run prisma:migrate
+npm run prisma:generate
+```
+
+3. Start app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Useful scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - start dev server
+- `npm run lint` - run ESLint
+- `npm run typecheck` - TypeScript check
+- `npm run prisma:migrate` - run local migration
+- `npm run prisma:studio` - open Prisma Studio
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- No environment variables are required for this local setup.
+- Authentication is credentials-only (Google OAuth removed by request).
+- No deployment configuration is included.
